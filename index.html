@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calculadora de Venda de Adrenalina</title>
+<style>
+  :root {
+    --bg: #0d0806;
+    --card: #1a1210;
+    --border: #3a2620;
+    --gold: #f0a830;
+    --gold-dark: #b97a1f;
+    --red: #c62828;
+    --red-dark: #8e1c1c;
+    --text: #f2ece5;
+    --text-muted: #b8aca2;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+  }
+
+  .card {
+    width: 100%;
+    max-width: 460px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 28px 26px 26px;
+  }
+
+  .eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+
+  h1 {
+    font-size: 22px;
+    margin: 0 0 4px;
+    letter-spacing: -0.01em;
+  }
+
+  .subtitle {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin: 0 0 24px;
+  }
+
+  .field {
+    margin-bottom: 16px;
+  }
+
+  label {
+    display: block;
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-bottom: 6px;
+  }
+
+  input[type="number"], select {
+    width: 100%;
+    background: #221815;
+    border: 1px solid var(--border);
+    color: var(--text);
+    font-size: 15px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    outline: none;
+    appearance: none;
+  }
+
+  input[type="number"]:focus, select:focus {
+    border-color: var(--gold-dark);
+  }
+
+  select {
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8'><path d='M1 1l5 5 5-5' stroke='%23b8aca2' fill='none' stroke-width='1.5'/></svg>");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    padding-right: 32px;
+  }
+
+  .toggle {
+    display: flex;
+    gap: 8px;
+  }
+
+  .toggle button {
+    flex: 1;
+    padding: 10px 8px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: #221815;
+    color: var(--text-muted);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .toggle button.active {
+    border-color: var(--gold-dark);
+    color: var(--gold);
+    background: #2a1d16;
+  }
+
+  .divider {
+    border-top: 1px solid var(--border);
+    margin: 20px 0;
+  }
+
+  .row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 10px;
+    font-size: 14px;
+    color: var(--text-muted);
+  }
+
+  .row strong {
+    font-size: 15px;
+    color: var(--text);
+    font-weight: 600;
+  }
+
+  .result {
+    background: linear-gradient(180deg, #2a1508, #1c0f06);
+    border: 1px solid var(--red-dark);
+    border-radius: 10px;
+    padding: 16px 18px;
+    margin-top: 6px;
+  }
+
+  .result-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 6px 0;
+  }
+
+  .result-label {
+    font-size: 13px;
+    color: var(--text-muted);
+  }
+
+  .result-value {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--gold);
+  }
+
+  .result-value.you {
+    color: #6fcf8d;
+  }
+
+  .result-total {
+    border-top: 1px solid var(--border);
+    margin-top: 8px;
+    padding-top: 12px;
+  }
+
+  .footer-note {
+    font-size: 11px;
+    color: var(--text-muted);
+    text-align: center;
+    margin-top: 20px;
+    line-height: 1.5;
+  }
+</style>
+</head>
+<body>
+
+<div class="card">
+  <div class="eyebrow">Bombeiros Vendedores</div>
+  <h1>Calculadora de venda de adrenalina</h1>
+  <p class="subtitle">Preço tabelado: R$ 12.000 por unidade</p>
+
+  <div class="field">
+    <label for="qtd">Quantidade de adrenalina</label>
+    <input type="number" id="qtd" min="0" step="1" value="1">
+  </div>
+
+  <div class="field">
+    <label>Origem</label>
+    <div class="toggle">
+      <button type="button" id="btn-bau" class="active">Baú dos bombeiros</button>
+      <button type="button" id="btn-farm">Farm próprio</button>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="result">
+    <div class="result-row">
+      <span class="result-label" id="painel-label">Depositar no painel (70%)</span>
+      <span class="result-value" id="painel-val">R$ 0</span>
+    </div>
+    <div class="result-row">
+      <span class="result-label" id="vendedor-label">Fica para você (30%)</span>
+      <span class="result-value you" id="vendedor-val">R$ 0</span>
+    </div>
+    <div class="result-row result-total">
+      <span class="result-label"><strong>Valor total</strong></span>
+      <span class="result-value" id="total-val" style="color: var(--text);">R$ 0</span>
+    </div>
+  </div>
+
+  <p class="footer-note">Disciplina, coragem e compromisso.<br>Venda com foco, depósito com honra.</p>
+</div>
+
+<script>
+  const PRECO_UNIDADE = 12000;
+
+  const qtdEl = document.getElementById('qtd');
+  const btnBau = document.getElementById('btn-bau');
+  const btnFarm = document.getElementById('btn-farm');
+
+  const painelLabelEl = document.getElementById('painel-label');
+  const vendedorLabelEl = document.getElementById('vendedor-label');
+  const painelValEl = document.getElementById('painel-val');
+  const vendedorValEl = document.getElementById('vendedor-val');
+  const totalValEl = document.getElementById('total-val');
+
+  let origem = 'bau';
+
+  function formatBRL(valor) {
+    return 'R$ ' + Math.round(valor).toLocaleString('pt-BR');
+  }
+
+  function calcular() {
+    const qtd = Math.max(0, Number(qtdEl.value) || 0);
+    const total = qtd * PRECO_UNIDADE;
+
+    let painelPct, vendedorPct;
+    if (origem === 'bau') {
+      painelPct = 0.7;
+      vendedorPct = 0.3;
+      painelLabelEl.textContent = 'Depositar no painel (70%)';
+      vendedorLabelEl.textContent = 'Fica para você (30%)';
+    } else {
+      painelPct = 0.3;
+      vendedorPct = 0.7;
+      painelLabelEl.textContent = 'Depositar no painel (30%)';
+      vendedorLabelEl.textContent = 'Fica para você (70%)';
+    }
+
+    painelValEl.textContent = formatBRL(total * painelPct);
+    vendedorValEl.textContent = formatBRL(total * vendedorPct);
+    totalValEl.textContent = formatBRL(total);
+  }
+
+  btnBau.addEventListener('click', () => {
+    origem = 'bau';
+    btnBau.classList.add('active');
+    btnFarm.classList.remove('active');
+    calcular();
+  });
+
+  btnFarm.addEventListener('click', () => {
+    origem = 'farm';
+    btnFarm.classList.add('active');
+    btnBau.classList.remove('active');
+    calcular();
+  });
+
+  qtdEl.addEventListener('input', calcular);
+
+  calcular();
+</script>
+
+</body>
+</html>
